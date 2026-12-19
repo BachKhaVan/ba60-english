@@ -6,7 +6,6 @@
 
 **A gamified, offline-friendly PWA that guides learners through a 60-day English speaking plan for Business Analyst job interviews — with accounts, cross-device sync and daily push reminders.**
 
-<!-- Thay link demo bên dưới bằng link Vercel của bạn -->
 [**🚀 Live demo**](https://ba60-english.vercel.app) · [Features](#-features) · [Architecture](#-architecture) · [Getting started](#-getting-started)
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black)
