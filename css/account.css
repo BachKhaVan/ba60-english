@@ -1,0 +1,91 @@
+/* ===== Phần thêm mới: tài khoản, đồng bộ, nhắc lịch ===== */
+[hidden]{display:none !important;}
+
+/* ---- Màn hình đăng nhập / tải ---- */
+.screen{min-height:100vh;}
+#configScreen,#loadingScreen,#authScreen{
+  display:flex;align-items:center;justify-content:center;padding:24px 14px 40px;
+  background:radial-gradient(circle at 20% 0%, var(--primary-lighter) 0, transparent 45%),
+             radial-gradient(circle at 100% 100%, #e7f7ff 0, transparent 40%), var(--bg-soft);
+}
+body:has(#appScreen:not([hidden])){padding-bottom:96px;}
+body{padding-bottom:0;}
+.auth-card{
+  width:100%;max-width:420px;background:#fff;border:2px solid var(--border);border-bottom-width:5px;
+  border-radius:var(--radius-lg);padding:26px 22px 22px;box-shadow:var(--shadow-md);
+}
+.auth-card.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.auth-logo{
+  width:64px;height:64px;border-radius:20px;background:var(--primary);border-bottom:6px solid var(--primary-darker);
+  display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;
+}
+.auth-logo.spin{animation:bob 1.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.auth-title{font-size:21px;margin:0;text-align:center;font-weight:800;line-height:1.25;}
+.auth-sub{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 18px;font-weight:700;line-height:1.5;}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.auth-tab{
+  flex:1;padding:11px;border-radius:14px;border:2px solid var(--border);border-bottom-width:4px;background:#fff;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer;
+}
+.auth-tab.active{background:var(--primary);color:#fff;border-color:var(--primary-darker);}
+.auth-form{display:flex;flex-direction:column;gap:12px;}
+.auth-form.compact{gap:10px;}
+.auth-note{font-size:13px;color:var(--muted);margin:0;font-weight:700;line-height:1.5;}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:var(--text);}
+.field > span{font-family:'Baloo 2',sans-serif;}
+.field input,.inline-form input{
+  width:100%;border:2px solid var(--border);border-bottom-width:3px;border-radius:12px;padding:11px 12px;
+  font-size:15px;font-family:inherit;font-weight:700;color:var(--text);background:#fff;outline:none;
+}
+.field input:focus,.inline-form input:focus{border-color:var(--accent);}
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:44px;}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:17px;cursor:pointer;padding:6px;opacity:.6;}
+.pw-eye.on{opacity:1;}
+.btn.full{width:100%;justify-content:center;}
+.btn:disabled{opacity:.6;cursor:wait;}
+.link-btn{background:none;border:none;color:var(--accent-dark);font-weight:800;font-size:13px;cursor:pointer;padding:4px;font-family:inherit;}
+.auth-msg{border-radius:12px;padding:11px 13px;font-size:13px;font-weight:700;margin-bottom:12px;line-height:1.5;}
+.auth-msg.err{background:#ffecec;border:2px solid #ffc8c8;color:#c22;}
+.auth-msg.ok{background:var(--primary-lighter);border:2px solid var(--primary-light);color:var(--primary-darker);}
+.auth-msg.info{background:#e7f7ff;border:2px solid #cdeeff;color:var(--accent-dark);}
+
+/* ---- Header: chip trạng thái đồng bộ ---- */
+.stat-chip.sync.saving{color:var(--accent-dark);background:#e7f7ff;border-color:var(--accent);}
+.stat-chip.sync.offline,.stat-chip.sync.error{color:var(--warn-dark);background:#fff6e8;border-color:var(--warn);}
+
+/* ---- Modal head màu ---- */
+.modal-head.purple{background:var(--purple);}
+.modal-head.orange{background:var(--warn);}
+a.btn{text-decoration:none;}
+.danger-text{color:var(--danger) !important;}
+.inline-form{display:flex;gap:8px;align-items:center;}
+.inline-form .btn{flex:none;}
+
+/* ---- Nhắc lịch ---- */
+.device-status{
+  border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.55;
+  background:var(--bg-soft);border:2px solid var(--border);
+}
+.device-status.ok{background:var(--primary-lighter);border-color:var(--primary-light);color:var(--primary-darker);}
+.device-status.warn{background:#fff6e8;border-color:#ffd9a0;color:#9a5a00;}
+.device-status.bad{background:#ffecec;border-color:#ffc8c8;color:#b22;}
+.remind-settings{margin-top:16px;border:2px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;}
+.switch-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer;line-height:1.4;}
+.switch-row small{color:var(--muted);font-weight:600;}
+.switch-row.small{font-size:12.5px;font-weight:700;color:var(--muted);}
+.switch-row input{width:22px;height:22px;accent-color:var(--primary);flex:none;margin-top:1px;}
+.rem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rem-grid input[type=date],.rem-grid input[type=time]{width:100%;}
+.weekday-row{display:flex;gap:6px;flex-wrap:wrap;}
+.wd{
+  width:42px;height:40px;border-radius:12px;border:2px solid var(--border);border-bottom-width:4px;background:#fff;
+  font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--muted);cursor:pointer;
+}
+.wd.on{background:var(--accent);border-color:var(--accent-dark);color:#fff;}
+@media (max-width:480px){
+  .fab{padding:10px 10px;font-size:12px;}
+  .rem-grid{grid-template-columns:1fr;}
+}
+textarea.day-note{min-height:90px;color:var(--text);font-family:inherit;font-size:13.5px;line-height:1.5;}

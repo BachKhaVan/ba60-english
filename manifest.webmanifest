@@ -1,0 +1,16 @@
+{
+  "name": "Lộ Trình Tiếng Anh BA 60 Ngày",
+  "short_name": "BA 60 Ngày",
+  "description": "Luyện nghe nói tiếng Anh 60 ngày cho phỏng vấn Business Analyst",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#58cc02",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

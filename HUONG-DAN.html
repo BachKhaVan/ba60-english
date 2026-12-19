@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn cài đặt — BA 60 Ngày (Neon + Vercel)</title>
+<style>
+  :root{--g:#58cc02;--gd:#3c8c00;--gl:#eeffe0;--b:#1cb0f6;--bd:#1899d6;--t:#3c3c3c;--m:#6b6b6b;--br:#e5e5e5;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#f7f7f7;line-height:1.65;font-size:15.5px;}
+  header{background:linear-gradient(135deg,var(--g),#7ed957);color:#fff;padding:32px 18px 28px;}
+  header .in,main{max-width:860px;margin:0 auto;}
+  header h1{margin:0 0 6px;font-size:27px;line-height:1.25;} header p{margin:0;font-weight:600;opacity:.95;}
+  main{padding:22px 16px 80px;}
+  nav.toc{background:#fff;border:2px solid var(--br);border-radius:16px;padding:14px 18px;margin-bottom:22px;}
+  nav.toc ol{margin:0;padding-left:20px;} nav.toc a{color:var(--bd);text-decoration:none;font-weight:600;}
+  section.step{background:#fff;border:2px solid var(--br);border-bottom-width:5px;border-radius:20px;padding:20px 22px;margin-bottom:22px;}
+  h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;}
+  h2 .n{background:var(--g);color:#fff;border-radius:12px;min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:none;}
+  .time{color:var(--m);font-size:13px;font-weight:700;margin-bottom:10px;}
+  h3{font-size:16.5px;margin:18px 0 6px;}
+  ol.s>li{margin-bottom:9px;} ol.s>li::marker{font-weight:800;color:var(--gd);}
+  code{background:#f2f2f2;border-radius:6px;padding:1px 6px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;}
+  .path{background:#e7f7ff;color:#0b6d9c;border-radius:6px;padding:1px 7px;font-weight:700;}
+  .tip,.warn,.ok{border-radius:14px;padding:12px 15px;margin:12px 0;font-size:14.5px;}
+  .tip{background:#e7f7ff;border:2px solid #cdeeff;} .warn{background:#fff6e8;border:2px solid #ffd9a0;} .ok{background:var(--gl);border:2px solid #c8f5a3;}
+  .code{position:relative;margin:10px 0;}
+  .code pre{background:#1f2430;color:#e6e6e6;border-radius:14px;padding:14px;overflow:auto;max-height:340px;font-size:12.5px;line-height:1.5;margin:0;}
+  .code button{position:absolute;top:8px;right:8px;background:var(--b);color:#fff;border:none;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer;font-size:12.5px;}
+  details{margin:10px 0;} summary{cursor:pointer;font-weight:700;color:var(--bd);}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;} td,th{border:2px solid var(--br);padding:8px 10px;text-align:left;vertical-align:top;} th{background:#f7f7f7;}
+  kbd{background:#fff;border:1px solid #ccc;border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:13px;}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>🌱 Cài đặt app BA 60 Ngày<br>Neon (PostgreSQL) + GitHub + Vercel</h1>
+  <p>Miễn phí 100% · khoảng 30 phút · chỉ làm 1 lần</p>
+</div></header>
+<main>
+
+<nav class="toc"><ol>
+  <li><a href="#b1">Tạo cơ sở dữ liệu trên Neon</a></li>
+  <li><a href="#b2">Đưa code lên GitHub (đứng tên bạn)</a></li>
+  <li><a href="#b3">Deploy lên Vercel + thêm DATABASE_URL</a></li>
+  <li><a href="#b4">Đăng ký tài khoản & khoá đăng ký</a></li>
+  <li><a href="#b5">Bật nhắc học trên điện thoại</a></li>
+  <li><a href="#b6">Làm đẹp GitHub để đưa vào CV</a></li>
+  <li><a href="#b7">Chuyển tiến trình từ bản HTML cũ</a></li>
+  <li><a href="#b8">Cập nhật app & lỗi thường gặp</a></li>
+</ol></nav>
+
+<div class="tip">💡 Trước tiên: giải nén file <b>.zip</b> vào <code>Documents</code>, bạn sẽ có thư mục <code>Documents\ba60-english</code>.</div>
+
+<!-- ============================================================ -->
+<section class="step" id="b1">
+  <h2><span class="n">1</span>Tạo cơ sở dữ liệu trên Neon</h2>
+  <div class="time">⏱ ~5 phút</div>
+  <ol class="s">
+    <li>Vào <a href="https://neon.com" target="_blank">neon.com</a> → <b>Sign up</b> (nên chọn <i>Continue with GitHub</i> sau khi làm Bước 2.1, hoặc dùng Google).</li>
+    <li>Tạo project: <b>Project name</b> <code>ba60-english</code> · <b>Region</b> chọn <b>AWS Asia Pacific (Singapore)</b> · bấm <b>Create</b>.</li>
+    <li>Menu trái → <span class="path">SQL Editor</span> → dán toàn bộ file <code>neon-schema.sql</code> (bấm Copy ở khung dưới) → <b>Run</b>. Thấy thông báo thành công là xong.</li>
+    <li>Bấm nút <b>Connect</b> trên trang Dashboard của project → để nguyên <b>Connection pooling</b> bật → bấm <b>Copy snippet</b> / copy chuỗi dạng:<br>
+      <code>postgresql://neondb_owner:xxxx@ep-xxxx-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require</code><br>
+      Lưu tạm vào Notepad. Đây là <b>DATABASE_URL</b> — <b>bí mật</b>, không đưa lên GitHub.</li>
+  </ol>
+  <details><summary>📄 Xem / copy neon-schema.sql</summary>
+    <div class="code"><button data-copy>Copy</button><pre>-- =====================================================================
+--  LỘ TRÌNH TIẾNG ANH BA 60 NGÀY — CƠ SỞ DỮ LIỆU (PostgreSQL / Neon)
+--  Neon Console → SQL Editor → dán TOÀN BỘ file này → Run.
+--  Chạy lại nhiều lần không mất dữ liệu.
+-- =====================================================================
+
+-- 1) TÀI KHOẢN
+create table if not exists users (
+  id             uuid primary key default gen_random_uuid(),
+  email          text not null unique,
+  password_hash  text not null,                 -- bcrypt
+  display_name   text not null default '',
+  token_version  integer not null default 0,    -- tăng lên = đăng xuất mọi thiết bị
+  failed_logins  integer not null default 0,
+  locked_until   timestamptz,
+  created_at     timestamptz not null default now()
+);
+
+-- 2) TRẠNG THÁI NGƯỜI DÙNG: XP, streak, ngày đang học, ghi chú chung
+create table if not exists user_stats (
+  user_id          uuid primary key references users(id) on delete cascade,
+  xp               integer not null default 0 check (xp &gt;= 0),
+  streak           integer not null default 0 check (streak &gt;= 0),
+  last_active_date date,                         -- ngày gần nhất hoàn thành bài (tính streak)
+  current_day      integer,                      -- ngày nên học tiếp theo (61 = xong lộ trình)
+  current_title    text,
+  merge_queue      jsonb not null default '[]'::jsonb,
+  note             text not null default '',     -- ghi chú chung / mục tiêu của bạn
+  revision         integer not null default 0,   -- tăng mỗi lần lưu, dùng để đồng bộ nhiều thiết bị
+  updated_at       timestamptz not null default now()
+);
+
+-- 3) TIẾN ĐỘ TỪNG NGÀY (1..60)
+--    status : pending | done
+--    tag    : null | studied_ahead (học trước) | merged_in (buổi gộp/học bù 4 tiếng) | merged_out (đã dời sang ngày sau)
+--    absorbed : các ngày đã được gộp vào ngày này (lịch học bù)
+--    task_done: danh sách nhiệm vụ đã tick, theo đúng thứ tự checklist hiển thị
+create table if not exists day_progress (
+  user_id      uuid not null references users(id) on delete cascade,
+  day_no       integer not null check (day_no between 1 and 60),
+  status       text not null default 'pending' check (status in ('pending','done')),
+  tag          text check (tag in ('studied_ahead','merged_in','merged_out')),
+  absorbed     integer[] not null default '{}',
+  task_done    boolean[] not null default '{}',
+  note         text not null default '',         -- ghi chú riêng cho ngày học
+  completed_at timestamptz,
+  updated_at   timestamptz not null default now(),
+  primary key (user_id, day_no)
+);
+
+-- 4) CÂU MẪU ĐÃ THUỘC (key dạng "ngày_thứtự", vd "12_3")
+create table if not exists learned_phrases (
+  user_id    uuid not null references users(id) on delete cascade,
+  phrase_key text not null check (phrase_key ~ '^[0-9]{1,2}_[0-9]{1,2}$'),
+  learned_at timestamptz not null default now(),
+  primary key (user_id, phrase_key)
+);
+
+-- 5) CÀI ĐẶT NHẮC HỌC
+create table if not exists reminder_settings (
+  user_id      uuid primary key references users(id) on delete cascade,
+  enabled      boolean   not null default false,
+  remind_time  time      not null default '19:00',
+  second_time  time,                                           -- nhắc lần 2 nếu chưa học
+  weekdays     smallint[] not null default '{0,1,2,3,4,5,6}',  -- 0 = CN ... 6 = T7
+  timezone     text      not null default 'Asia/Ho_Chi_Minh',
+  skip_if_done boolean   not null default true,
+  last_sent_1  date,
+  last_sent_2  date,
+  updated_at   timestamptz not null default now()
+);
+
+-- 6) THIẾT BỊ NHẬN THÔNG BÁO ĐẨY
+create table if not exists push_subscriptions (
+  endpoint   text primary key,
+  user_id    uuid not null references users(id) on delete cascade,
+  p256dh     text not null,
+  auth       text not null,
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+create index if not exists push_subscriptions_user_idx on push_subscriptions(user_id);
+
+-- 7) BẢNG XEM NHANH TIẾN ĐỘ (chỉ để đọc trong Neon Console: select * from v_tien_do;)
+create or replace view v_tien_do as
+select u.email,
+       d.day_no                                   as ngay,
+       case d.status when 'done' then 'Hoàn thành' else 'Chưa học' end as trang_thai,
+       case d.tag when 'studied_ahead' then 'Học trước'
+                  when 'merged_in'     then 'Buổi gộp (học bù ' || cardinality(d.absorbed) || ' ngày)'
+                  when 'merged_out'    then 'Đã dời sang ngày sau'
+                  else '' end             as loai,
+       (select count(*) from unnest(d.task_done) t where t) || '/' || cardinality(d.task_done) as nhiem_vu_da_tick,
+       d.note                                     as ghi_chu,
+       d.completed_at                             as hoan_thanh_luc
+from day_progress d join users u on u.id = d.user_id
+order by u.email, d.day_no;
+
+-- Xong! Kiểm tra: select table_name from information_schema.tables where table_schema = 'public';
+</pre></div>
+  </details>
+  <div class="tip">Kiểm tra: chạy <code>select * from v_tien_do;</code> trong SQL Editor bất cứ lúc nào để xem tiến độ học dạng bảng.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b2">
+  <h2><span class="n">2</span>Đưa code lên GitHub (đứng tên bạn)</h2>
+  <div class="time">⏱ ~10 phút</div>
+  <h3>2.1 Tài khoản GitHub chuyên nghiệp</h3>
+  <ol class="s">
+    <li>Đăng ký tại <a href="https://github.com/signup" target="_blank">github.com/signup</a>. Chọn <b>username</b> nghiêm túc (ví dụ <code>khavan-nguyen</code>) vì nó nằm trên CV.</li>
+    <li>Vào ảnh đại diện → <b>Settings → Public profile</b>: thêm ảnh thật, <b>Name</b> đầy đủ, <b>Bio</b> (ví dụ <i>Aspiring Business Analyst · SQL · Web</i>), link LinkedIn.</li>
+  </ol>
+  <h3>2.2 Tạo repository</h3>
+  <ol class="s">
+    <li>Dấu <b>+</b> góc trên phải → <b>New repository</b> → tên <code>ba60-english</code> → <b>Public</b> → <b>không</b> tick README/License (đã có sẵn) → <b>Create repository</b>.</li>
+  </ol>
+  <h3>2.3 Đẩy code bằng Git (commit đứng tên bạn)</h3>
+  <p>Mở thư mục <code>Documents\ba60-english</code> → chuột phải vào khoảng trống → <b>Open in Terminal</b>. Chạy <b>từng dòng</b>, thay tên/email/username của bạn (email phải là email đăng ký GitHub để commit hiện avatar của bạn):</p>
+  <div class="code"><button data-copy>Copy</button><pre>git config --global user.name "Họ Tên Của Bạn"
+git config --global user.email "email-dang-ky-github@gmail.com"
+git init
+git add .
+git commit -m "feat: BA 60-day English roadmap with Neon + Vercel sync"
+git branch -M main
+git remote add origin https://github.com/USERNAME/ba60-english.git
+git push -u origin main</pre></div>
+  <p>Lần đầu <code>git push</code> sẽ mở trình duyệt để đăng nhập GitHub → bấm <b>Authorize</b>.</p>
+  <div class="tip">Không muốn dùng lệnh? Trên trang repo bấm <b>uploading an existing file</b> → kéo <b>tất cả</b> file & thư mục bên trong <code>ba60-english</code> vào → <b>Commit changes</b>. Commit vẫn đứng tên tài khoản của bạn.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b3">
+  <h2><span class="n">3</span>Deploy lên Vercel + thêm DATABASE_URL</h2>
+  <div class="time">⏱ ~5 phút</div>
+  <ol class="s">
+    <li>Vào <a href="https://vercel.com/signup" target="_blank">vercel.com/signup</a> → <b>Continue with GitHub</b> (gói <b>Hobby</b> miễn phí).</li>
+    <li><b>Add New… → Project</b> → tìm <code>ba60-english</code> → <b>Import</b> (nếu không thấy: <i>Adjust GitHub App Permissions</i> → cho phép repo này).</li>
+    <li><b>Framework Preset:</b> <code>Other</code>. Các ô Build/Output để trống.</li>
+    <li>Mở mục <b>Environment Variables</b>, thêm:
+      <table>
+        <tr><th>Key</th><th>Value</th></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>chuỗi kết nối Neon ở Bước 1</td></tr>
+      </table></li>
+    <li>Bấm <b>Deploy</b>, đợi ~1 phút → <b>Continue to Dashboard</b>. Link app nằm ở mục <b>Domains</b>, dạng <code>https://ba60-english.vercel.app</code> (hoặc thêm vài ký tự).</li>
+  </ol>
+  <div class="warn">⚠️ Thêm/sửa biến môi trường <b>sau khi</b> đã deploy thì phải deploy lại: tab <span class="path">Deployments</span> → bấm <b>⋯</b> ở bản mới nhất → <b>Redeploy</b>.</div>
+  <div class="tip">Từ giờ mỗi lần bạn <code>git push</code> lên GitHub, Vercel tự deploy bản mới.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b4">
+  <h2><span class="n">4</span>Đăng ký tài khoản & khoá đăng ký</h2>
+  <ol class="s">
+    <li>Mở link Vercel trên <b>máy tính</b> → tab <b>Đăng ký</b> → tạo tài khoản.</li>
+    <li>Mở <b>cùng link</b> trên <b>điện thoại</b> → <b>Đăng nhập</b>. Tick thử trên máy tính → điện thoại tự cập nhật trong ~15 giây (hoặc ngay khi mở lại app).</li>
+    <li><b>Khoá đăng ký & bật khôi phục mật khẩu</b> (nên làm): Vercel → <span class="path">Settings → Environment Variables</span> thêm:
+      <table>
+        <tr><th>Key</th><th>Value</th><th>Tác dụng</th></tr>
+        <tr><td><code>ALLOW_SIGNUP</code></td><td><code>false</code></td><td>Người lạ không tạo được tài khoản trên app của bạn</td></tr>
+        <tr><td><code>RESET_SECRET</code></td><td>một chuỗi bí mật bạn tự đặt, ví dụ <code>KhoiPhuc-2026-xyz</code></td><td>Dùng ở màn hình "Quên mật khẩu" để đặt mật khẩu mới</td></tr>
+      </table>
+      → <b>Redeploy</b>.</li>
+  </ol>
+  <div class="tip">📲 Cài thành app: Android/Chrome: menu ⋮ → <i>Cài đặt ứng dụng</i>. iPhone/Safari: nút Chia sẻ → <i>Thêm vào MH chính</i>.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b5">
+  <h2><span class="n">5</span>Bật nhắc học trên điện thoại</h2>
+  <div class="time">⏱ ~10 phút · tuỳ chọn</div>
+  <p><b>Cách nhanh, không cần cài gì:</b> trong app bấm <b>🔔 Nhắc học</b> → mục <b>Cách 2</b> → <b>Google Calendar</b> (Android) hoặc <b>Tải file .ics</b> (iPhone, mở bằng Safari) → lịch điện thoại tự báo mỗi ngày.</p>
+  <h3>Thông báo đẩy (như app thật)</h3>
+  <ol class="s">
+    <li>Mở <code>tools/tao-khoa-vapid.html</code> (nhấp đúp, mở bằng Chrome/Edge) → <b>Tạo khoá mới</b>.</li>
+    <li>Vercel → Environment Variables, thêm:
+      <table>
+        <tr><th>Key</th><th>Value</th></tr>
+        <tr><td><code>VAPID_PUBLIC_KEY</code></td><td>dòng 1 của trang tạo khoá</td></tr>
+        <tr><td><code>VAPID_PRIVATE_KEY</code></td><td>dòng 2</td></tr>
+        <tr><td><code>CRON_SECRET</code></td><td>dòng 3</td></tr>
+        <tr><td><code>VAPID_SUBJECT</code></td><td><code>mailto:email-cua-ban@gmail.com</code></td></tr>
+        <tr><td><code>APP_URL</code></td><td>link Vercel của bạn</td></tr>
+      </table> → <b>Redeploy</b>.</li>
+    <li>Trên điện thoại: <b>Android</b> mở bằng Chrome; <b>iPhone</b> (iOS 16.4+) phải <b>Thêm vào MH chính</b> rồi mở từ biểu tượng → đăng nhập → <b>🔔 Nhắc học</b> → <b>Bật thông báo trên thiết bị này</b> → Cho phép → chọn giờ → <b>Lưu</b> → <b>📨 Gửi thử</b>.</li>
+  </ol>
+  <h3>Giờ chạy nhắc</h3>
+  <ul>
+    <li><b>Mặc định (Vercel Cron miễn phí):</b> file <code>vercel.json</code> chạy <b>1 lần/ngày lúc 19:00–19:59 giờ VN</b>. Hãy đặt giờ nhắc trong app là <b>19:00</b>.</li>
+    <li><b>Muốn nhắc đúng giờ bất kỳ + nhắc lần 2:</b> tạo tài khoản miễn phí <a href="https://cron-job.org" target="_blank">cron-job.org</a> → <b>Create cronjob</b>:
+      URL <code>https://LINK-VERCEL-CUA-BAN/api/cron</code> · Schedule <b>Every 5 minutes</b> · tab <b>Advanced → Headers</b> thêm
+      <code>Authorization</code> = <code>Bearer CRON_SECRET-cua-ban</code> → Save.</li>
+  </ul>
+  <div class="warn">📵 Android không nhận thông báo: Cài đặt → Ứng dụng → Chrome → Pin → <b>Không hạn chế</b>; Thông báo → cho phép Chrome.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b6">
+  <h2><span class="n">6</span>Làm đẹp GitHub để đưa vào CV</h2>
+  <ol class="s">
+    <li><b>Sửa 2 chỗ rồi push lại:</b>
+      <ul>
+        <li><code>README.md</code> dòng <code>[**🚀 Live demo**](https://ba60-english.vercel.app)</code> → thay bằng link Vercel thật của bạn.</li>
+        <li><code>LICENSE</code> dòng <code>Copyright (c) 2026 YOUR NAME</code> → tên của bạn.</li>
+      </ul>
+      <div class="code"><button data-copy>Copy</button><pre>git add .
+git commit -m "docs: update demo link and license"
+git push</pre></div></li>
+    <li>Trang repo → bánh răng ⚙ cạnh <b>About</b>:
+      <ul>
+        <li><b>Description:</b> <code>Gamified PWA for a 60-day English speaking plan for Business Analyst interviews — Vercel Serverless + Neon PostgreSQL, cross-device sync, Web Push reminders.</code></li>
+        <li><b>Website:</b> link Vercel.</li>
+        <li><b>Topics:</b> <code>pwa</code> <code>vercel</code> <code>serverless</code> <code>postgresql</code> <code>neon</code> <code>web-push</code> <code>javascript</code> <code>edtech</code> <code>business-analyst</code> <code>gamification</code></li>
+      </ul></li>
+    <li>Trang cá nhân GitHub → <b>Customize your pins</b> → ghim <code>ba60-english</code>.</li>
+    <li>Trên CV ghi: <i>BA 60 Days — Full-stack PWA (JavaScript, Node.js serverless, PostgreSQL)</i> + link repo + link demo.</li>
+  </ol>
+  <div class="tip">🎤 Nhà tuyển dụng hay hỏi: (1) đồng bộ nhiều thiết bị bằng <b>revision + 409 + gộp dữ liệu</b>; (2) bảo mật: <b>bcrypt</b>, cookie <b>HttpOnly</b> ký HMAC, <b>token_version</b> để đăng xuất mọi thiết bị; (3) nhắc lịch: <b>cron</b> gọi <code>/api/cron</code> → gửi <b>Web Push (VAPID)</b>. Phần "How sync works" và "Security" trong README tóm tắt sẵn.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b7">
+  <h2><span class="n">7</span>Chuyển tiến trình từ bản HTML cũ</h2>
+  <ol class="s">
+    <li>Mở file HTML cũ → <b>🔄 Đồng bộ</b> → <b>📋 Copy mã</b>.</li>
+    <li>App mới → bấm <b>☁️ Đã lưu</b> (Tài khoản) → <b>Chuyển tiến trình từ bản HTML cũ</b> → dán → bấm <b>Nhập tiến trình cũ</b> 2 lần.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ -->
+<section class="step" id="b8">
+  <h2><span class="n">?</span>Cập nhật app & lỗi thường gặp</h2>
+  <p><b>Cập nhật:</b> sửa file → <code>git add . ; git commit -m "..." ; git push</code> → Vercel tự deploy. Nếu điện thoại vẫn hiện bản cũ: đổi <code>ba60-v2</code> trong <code>sw.js</code> thành <code>ba60-v3</code> (tăng dần) rồi push.</p>
+  <table>
+    <tr><th>Hiện tượng</th><th>Cách sửa</th></tr>
+    <tr><td>"Máy chủ chưa có biến môi trường DATABASE_URL"</td><td>Thêm DATABASE_URL (Bước 3) rồi <b>Redeploy</b>.</td></tr>
+    <tr><td>"Chưa tạo bảng dữ liệu"</td><td>Chạy <code>neon-schema.sql</code> trong Neon SQL Editor.</td></tr>
+    <tr><td>"DATABASE_URL không đúng…"</td><td>Copy lại chuỗi ở Neon → Connect (cả phần <code>?sslmode=require</code>), không có dấu cách/ngoặc kép thừa.</td></tr>
+    <tr><td>"Không tìm thấy API"</td><td>Phải mở app bằng link <b>Vercel</b>, không mở file <code>index.html</code> trực tiếp.</td></tr>
+    <tr><td>"Đăng ký tài khoản mới đang bị tắt"</td><td>Bạn đã đặt <code>ALLOW_SIGNUP=false</code> — đổi thành <code>true</code> + Redeploy nếu cần tạo thêm tài khoản.</td></tr>
+    <tr><td>Quên mật khẩu</td><td>Màn hình đăng nhập → <b>Quên mật khẩu?</b> → nhập email + <code>RESET_SECRET</code> + mật khẩu mới.</td></tr>
+    <tr><td>Gửi thử thông báo lỗi</td><td>Kiểm tra đủ biến VAPID_* + đã Redeploy; iPhone phải mở từ màn hình chính.</td></tr>
+    <tr><td>Không tự nhắc đúng giờ</td><td>Vercel → <span class="path">Settings → Cron Jobs</span> xem lịch sử chạy; hoặc dùng cron-job.org (Bước 5).</td></tr>
+  </table>
+</section>
+
+</main>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const t = b.parentElement.querySelector("pre").innerText;
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  b.textContent = "✓ Đã copy"; setTimeout(() => b.textContent = "Copy", 1500);
+}));
+</script>
+</body>
+</html>

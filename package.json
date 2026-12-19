@@ -1,0 +1,12 @@
+{
+  "name": "ba60-english",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lộ trình tiếng Anh BA 60 ngày — PostgreSQL (Neon) + Vercel Serverless",
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^3.0.2",
+    "web-push": "^3.6.7"
+  }
+}

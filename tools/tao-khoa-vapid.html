@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo khoá thông báo (VAPID)</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7f7f7;color:#3c3c3c;margin:0;padding:24px 14px;}
+  .card{max-width:680px;margin:0 auto;background:#fff;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:20px;padding:22px;}
+  h1{font-size:21px;margin:0 0 6px;} p{line-height:1.6;font-size:14px;}
+  .row{margin:16px 0;} .lbl{font-weight:800;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .tag{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:800;}
+  .pub{background:#d7ffb8;color:#3c8c00;} .sec{background:#ffecec;color:#c22;}
+  textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:10px;border-radius:12px;border:2px solid #e5e5e5;resize:none;height:62px;}
+  button{border:none;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-size:14px;}
+  .main{background:#58cc02;color:#fff;box-shadow:0 4px 0 #3c8c00;} .copy{background:#1cb0f6;color:#fff;padding:6px 12px;font-size:12px;}
+  .warn{background:#fff6e8;border:2px solid #ffd9a0;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔑 Tạo khoá cho thông báo nhắc học</h1>
+  <p>Trang này tạo khoá ngay trên máy bạn (không gửi đi đâu cả). <b>Chỉ cần làm 1 lần.</b> Bấm nút bên dưới, rồi copy từng dòng vào đúng chỗ như ghi chú.</p>
+  <button class="main" id="gen">⚙️ Tạo khoá mới</button>
+
+  <div id="out" hidden>
+    <div class="row">
+      <div class="lbl"><span>1) VAPID_PUBLIC_KEY <span class="tag pub">công khai</span></span><button class="copy" data-copy="pub">Copy</button></div>
+      <textarea id="pub" readonly></textarea>
+      <small>Vercel → Project → Settings → Environment Variables → thêm biến tên <code>VAPID_PUBLIC_KEY</code>.</small>
+    </div>
+    <div class="row">
+      <div class="lbl"><span>2) VAPID_PRIVATE_KEY <span class="tag sec">BÍ MẬT</span></span><button class="copy" data-copy="priv">Copy</button></div>
+      <textarea id="priv" readonly></textarea>
+      <small>CHỈ dán vào Vercel → Environment Variables (tên <code>VAPID_PRIVATE_KEY</code>). <b>Không</b> đưa vào code, không đưa lên GitHub.</small>
+    </div>
+    <div class="row">
+      <div class="lbl"><span>3) CRON_SECRET <span class="tag sec">BÍ MẬT</span></span><button class="copy" data-copy="cron">Copy</button></div>
+      <textarea id="cron" readonly></textarea>
+      <small>Vercel → Environment Variables (tên <code>CRON_SECRET</code>). Nếu dùng cron-job.org thì dán thêm vào header <code>Authorization: Bearer ...</code>.</small>
+    </div>
+    <div class="warn">⚠️ Lưu 3 dòng trên vào chỗ an toàn (ví dụ Ghi chú riêng). Nếu bấm "Tạo khoá mới" lần nữa, khoá cũ sẽ không dùng được — phải cập nhật lại cả 3 chỗ và bật lại thông báo trên từng thiết bị.</div>
+  </div>
+</div>
+<script>
+const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+document.getElementById("gen").addEventListener("click", async () => {
+  if (!window.crypto || !crypto.subtle) { alert("Trình duyệt không hỗ trợ. Hãy mở trang này bằng Chrome hoặc Edge."); return; }
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+  const x = fromB64url(jwk.x), y = fromB64url(jwk.y);
+  const pub = new Uint8Array(65); pub[0] = 4; pub.set(x, 1); pub.set(y, 33);
+  document.getElementById("pub").value = b64url(pub);
+  document.getElementById("priv").value = jwk.d;
+  document.getElementById("cron").value = b64url(crypto.getRandomValues(new Uint8Array(24)));
+  document.getElementById("out").hidden = false;
+});
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const t = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand("copy"); }
+  b.textContent = "✓ Đã copy"; setTimeout(() => b.textContent = "Copy", 1500);
+}));
+</script>
+</body>
+</html>
