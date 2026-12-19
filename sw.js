@@ -1,6 +1,6 @@
 /* Service Worker: nhận thông báo nhắc học + giúp app mở được khi mạng yếu.
    Mỗi lần sửa code app, tăng số VERSION để điện thoại lấy bản mới. */
-const VERSION = "ba60-v2";
+const VERSION = "ba60-v3";
 const SHELL = [
   "./", "index.html", "css/style.css", "css/account.css",
   "js/data.js", "js/app.js",

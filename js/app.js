@@ -911,11 +911,20 @@ function bindDayModalEvents(dayNum){
 }
 
 /* ============== TTS ============== */
+// Chuẩn bị câu cho giọng đọc: chỗ trống "___" / "_ _ _" thành một nhịp ngắt thay vì đọc "underscore"
+function textForSpeech(text){
+  return String(text)
+    .replace(/\s*(?:_+\s*)+/g, ", ")   // chỗ trống để tự điền → ngắt nhịp
+    .replace(/\s*,(\s*,)+/g, ",")      // gộp dấu phẩy thừa
+    .replace(/,\s*([.?!])/g, "$1")     // bỏ dấu phẩy ngay trước dấu chấm câu
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 function speakText(text, rate){
   try{
     if(!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(textForSpeech(text));
     u.lang = "en-US";
     u.rate = rate || 1;
     window.speechSynthesis.speak(u);
